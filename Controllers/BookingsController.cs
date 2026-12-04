@@ -123,9 +123,9 @@ public class BookingsController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> PutBooking(int? id, PutBookingDTO booking)
     {
-        var existingBooking = await _context.Bookings.FindAsync(id);
+        var existingBooking = await _context.Bookings.FirstOrDefaultAsync(b => b.Id == id);
 
-        if (booking == null)
+        if (existingBooking == null)
         {
             return NotFound();
         }
@@ -142,26 +142,45 @@ public class BookingsController : ControllerBase
             return BadRequest($"A(z) {booking.GuestId} azonosítójú vendég nem létezik!");
         }
 
-        var room = await _context.Rooms.FirstOrDefaultAsync(r => r.Id == booking.RoomId);
+        var roomType = await _context.RoomTypes.FirstOrDefaultAsync(r => r.Id == booking.RoomTypeId);
 
-        if (room == null)
+        if (roomType == null)
         {
-            return BadRequest($"A(z) {booking.RoomId} azonosítójú szoba nem létezik!");
+            return BadRequest($"A(z) {booking.RoomTypeId} azonosítójú szoba nem létezik!");
         }
 
-        if (!room.IsActive)
-            return BadRequest("A megadott szoba jelenleg nem aktív!");
-
         if (!Enum.IsDefined(typeof(BookingStatus), booking.Status))
+        {
             return BadRequest("Érvénytelen foglalási státusz!");
+        }
+
+        var availableRooms = await _context.Rooms
+       .Where(r =>
+           r.RoomTypeId == booking.RoomTypeId &&
+           r.IsActive &&
+           !r.Bookings.Any(b =>
+               b.Id != id &&
+               b.CheckIn < booking.CheckOut &&
+               b.CheckOut > booking.CheckIn &&
+               b.Status != BookingStatus.Cancelled
+           )
+       )
+       .ToListAsync();
+
+        if (!availableRooms.Any())
+        {
+            return BadRequest("Nincs szabad szoba a kiválasztott típusból a megadott időszakban!");
+        }
+
+        var random = Random.Shared;
+        var selectedRoom = availableRooms[random.Next(availableRooms.Count)];
 
         existingBooking.GuestId = booking.GuestId;
-        existingBooking.RoomId = booking.RoomId;
+        existingBooking.RoomId = selectedRoom.Id;
         existingBooking.CheckIn = booking.CheckIn;
         existingBooking.CheckOut = booking.CheckOut;
         existingBooking.NumberOfGuests = booking.NumberOfGuests;
         existingBooking.Status = booking.Status;
-        existingBooking.TotalPrice = booking.TotalPrice;
 
         await _context.SaveChangesAsync();
 
@@ -185,23 +204,40 @@ public class BookingsController : ControllerBase
             return BadRequest($"A(z) {booking.GuestId} azonosítójú vendég nem létezik!");
         }
 
-        var room = await _context.Rooms.FirstOrDefaultAsync(r => r.Id == booking.RoomId);
+        var roomType = await _context.RoomTypes.FirstOrDefaultAsync(rt => rt.Id == booking.RoomTypeId);
 
-        if (room == null)
+        if (roomType == null)
         {
-            return BadRequest($"A(z) {booking.RoomId} azonosítójú szoba nem létezik!");
+            return BadRequest($"A(z) {booking.RoomTypeId} azonosítójú szoba nem létezik!");
         }
 
-        if (!room.IsActive)
-            return BadRequest("A megadott szoba jelenleg nem aktív!");
+        var availableRooms = await _context.Rooms
+            .Where(r =>
+                    r.RoomTypeId == booking.RoomTypeId &&
+                    r.IsActive &&
+                    !r.Bookings.Any(b =>
+                        b.CheckIn < booking.CheckOut &&
+                        b.CheckOut > booking.CheckIn &&
+                        b.Status != BookingStatus.Cancelled
+                    )
+            )
+            .ToListAsync();
+
+        if (!availableRooms.Any())
+        {
+            return BadRequest("Nincs szabad szoba a kiválasztott típusból a megadott időszakban!");
+        }
+
+        var random = Random.Shared;
+        var selectedRoom = availableRooms[random.Next(availableRooms.Count)];
 
         var nights = (booking.CheckOut - booking.CheckIn).Days;
-        var totalPrice = nights * room.RoomType.PricePerNight;
+        var totalPrice = nights * roomType.PricePerNight;
 
         var newBooking = new Booking
         {
             GuestId = booking.GuestId,
-            RoomId = booking.RoomId,
+            RoomId = selectedRoom.Id,
             CheckIn = booking.CheckIn,
             CheckOut = booking.CheckOut,
             NumberOfGuests = booking.NumberOfGuests,

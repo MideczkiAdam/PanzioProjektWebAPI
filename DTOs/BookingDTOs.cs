@@ -33,7 +33,7 @@ namespace PanzioProjektWebAPI.DTOs
         [Required]
         public int GuestId { get; set; }
         [Required]
-        public int RoomId { get; set; }
+        public int RoomTypeId { get; set; }
         [Required]
         public DateTime CheckIn { get; set; }
         [Required]
@@ -49,7 +49,7 @@ namespace PanzioProjektWebAPI.DTOs
         [Required]
         public int GuestId { get; set; }
         [Required]
-        public int RoomId { get; set; }
+        public int RoomTypeId { get; set; }
         [Required]
         public DateTime CheckIn { get; set; }
         [Required]
@@ -60,8 +60,5 @@ namespace PanzioProjektWebAPI.DTOs
         [Required]
         public BookingStatus Status { get; set; }
 
-        [Required]
-        [Range(0, int.MaxValue, ErrorMessage = "Az árnak nem negatív számnak kell lennie!")]
-        public int TotalPrice { get; set; }
     }
 }
