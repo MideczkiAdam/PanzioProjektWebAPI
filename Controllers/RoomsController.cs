@@ -88,7 +88,6 @@ public class RoomsController : ControllerBase
                 return BadRequest("A távozás napjának az érkezés napja utáni napnak kell lennie!");
             }
 
-            // Szabad időszakra csak aktív szoba kereshető, amire nincs átfedő, nem lemondott foglalás
             query = query
                 .Where(r => r.IsActive)
                 .Where(r => !r.Bookings.Any(b =>

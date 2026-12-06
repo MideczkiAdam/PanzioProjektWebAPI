@@ -14,6 +14,23 @@ public class BookingsController : ControllerBase
         _context = context;
     }
 
+    private bool IsValidStatusTransition(BookingStatus currentStatus, BookingStatus newStatus)
+    {
+        if (currentStatus == newStatus)
+        {
+            return true;
+        }
+
+        return currentStatus switch
+        {
+            BookingStatus.Pending => newStatus == BookingStatus.Confirmed || newStatus == BookingStatus.Cancelled,
+            BookingStatus.Confirmed => newStatus == BookingStatus.CheckedIn || newStatus == BookingStatus.Cancelled,
+            BookingStatus.CheckedIn => newStatus == BookingStatus.CheckedOut,
+            BookingStatus.CheckedOut => false,
+            BookingStatus.Cancelled => false,
+        };
+    }
+
     // GET: api/Booking
     [HttpGet]
     public async Task<ActionResult<PagedResult<GetBookingDTO>>> GetBooking(
@@ -132,7 +149,7 @@ public class BookingsController : ControllerBase
 
         if (booking.CheckIn >= booking.CheckOut)
         {
-            return BadRequest("A bejelntkezés dátuma nem lehet nagyobb vagy egyenlő a kijelentkezés dátumával!");
+            return BadRequest("A bejelentkezés dátuma nem lehet nagyobb vagy egyenlő a kijelentkezés dátumával!");
         }
 
         var guestExists = await _context.Guests.AnyAsync(g => g.Id == booking.GuestId);
@@ -152,6 +169,16 @@ public class BookingsController : ControllerBase
         if (!Enum.IsDefined(typeof(BookingStatus), booking.Status))
         {
             return BadRequest("Érvénytelen foglalási státusz!");
+        }
+
+        if (!IsValidStatusTransition(existingBooking.Status, booking.Status))
+        {
+            return BadRequest($"A foglalás státusza nem változtatható {existingBooking.Status} értékről {booking.Status} értékre!");
+        }
+
+        if (booking.Status == BookingStatus.Cancelled && DateTime.Today >= existingBooking.CheckIn)
+        {
+            return BadRequest("A foglalás lemondása csak az érkezés napja előtt lehetséges.");
         }
 
         var availableRooms = await _context.Rooms
@@ -209,6 +236,11 @@ public class BookingsController : ControllerBase
         if (roomType == null)
         {
             return BadRequest($"A(z) {booking.RoomTypeId} azonosítójú szoba nem létezik!");
+        }
+
+        if (booking.NumberOfGuests > roomType.Capacity)
+        {
+            return BadRequest($"A kiválasztott szobatípus maximális kapacitása {roomType.Capacity} fő!");
         }
 
         var availableRooms = await _context.Rooms
