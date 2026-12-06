@@ -62,6 +62,11 @@ public class RoomTypesController : ControllerBase
     {
         var roomtype = await _context.RoomTypes.Include(r => r.Rooms).FirstOrDefaultAsync(r => r.Id == id);
 
+        if (roomtype == null)
+        {
+            return NotFound($"A(z) {id} azonosítójú szobatípus nem létezik!");
+        }
+
         var roomTypeDTO = new GetRoomTypeDTO
         {
             Id = roomtype.Id,
@@ -78,11 +83,6 @@ public class RoomTypesController : ControllerBase
                 IsActive = r.IsActive
             }).ToList()
         };
-
-        if (roomtype == null)
-        {
-            return NotFound($"A(z) {id} azonosítójú szobatípus nem létezik!");
-        }
 
         return roomTypeDTO;
     }
@@ -155,10 +155,20 @@ public class RoomTypesController : ControllerBase
             Description = roomtype.Description
         };
 
+        var result = new GetRoomTypeDTO
+        {
+            Id = newRoomType.Id,
+            Name = newRoomType.Name,
+            Capacity = newRoomType.Capacity,
+            PricePerNight = newRoomType.PricePerNight,
+            Description = newRoomType.Description,
+            Rooms = []
+        };
+
         _context.RoomTypes.Add(newRoomType);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetRoomType", new { id = newRoomType.Id }, newRoomType);
+        return CreatedAtAction("GetRoomType", new { id = result.Id }, result);
     }
 
     // DELETE: api/RoomType/5
@@ -168,7 +178,12 @@ public class RoomTypesController : ControllerBase
         var roomtype = await _context.RoomTypes.FindAsync(id);
         if (roomtype == null)
         {
-            return NotFound();
+            return NotFound($"A(z) {id} azonosítójú szobatípus nem létezik!");
+        }
+
+        if(await _context.Rooms.AnyAsync(r => r.RoomTypeId == id))
+        {
+            return BadRequest("A szobatípus nem törölhető, mert tartoznak hozzá szobák!");
         }
 
         _context.RoomTypes.Remove(roomtype);

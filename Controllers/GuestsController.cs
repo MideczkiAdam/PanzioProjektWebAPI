@@ -77,9 +77,14 @@ public class GuestsController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> PutGuest(int? id, PutGuestDTO guest)
     {
+        if (id != guest.Id)
+        {
+            return BadRequest();
+        }
+
         var guestExists = await _context.Guests.FindAsync(id);
 
-        if (guest == null)
+        if (guestExists == null)
         {
             return NotFound();
         }

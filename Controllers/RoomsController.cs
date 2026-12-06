@@ -150,7 +150,7 @@ public class RoomsController : ControllerBase
             return BadRequest($"A(z) {room.RoomTypeName} nevű szobatípus nem létezik!");
         }
 
-        if (await _context.Rooms.AnyAsync(r => r.Number == room.Number))
+        if (await _context.Rooms.AnyAsync(r => r.Number == room.Number && r.Id != id))
         {
             return Conflict($"Már létezik '{room.Number}' számú szoba!");
         }
@@ -224,7 +224,7 @@ public class RoomsController : ControllerBase
 
         if (await _context.Bookings.AnyAsync(b => b.RoomId == id))
         {
-            return Conflict("A szoba nem törölhető, mert tartoznak hozzá foglalások!");
+            return BadRequest("A szoba nem törölhető, mert tartoznak hozzá foglalások!");
         }
 
         _context.Rooms.Remove(room);
