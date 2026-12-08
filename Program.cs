@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using PanzioProjektWebAPI.Data;
+using PanzioProjektWebAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<PanzioDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("PanzioDbConnection")));
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<BookingRules>();
 
 var app = builder.Build();
 

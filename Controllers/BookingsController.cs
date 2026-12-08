@@ -1,34 +1,46 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PanzioProjektWebAPI.Models;
 using PanzioProjektWebAPI.Data;
 using PanzioProjektWebAPI.DTOs;
+using PanzioProjektWebAPI.Models;
+using PanzioProjektWebAPI.Services;
 
 [Route("api/[controller]")]
 [ApiController]
 public class BookingsController : ControllerBase
 {
     private readonly PanzioDbContext _context;
-    public BookingsController(PanzioDbContext context)
+    private readonly BookingRules _bookingRules;
+    public BookingsController(PanzioDbContext context, BookingRules bookingRules)
     {
         _context = context;
+        _bookingRules = bookingRules;
     }
 
-    private bool IsValidStatusTransition(BookingStatus currentStatus, BookingStatus newStatus)
+    private static IQueryable<Booking> ApplySort(IQueryable<Booking> query, string? sortBy, bool desc)
     {
-        if (currentStatus == newStatus)
+        switch (sortBy?.ToLower())
         {
-            return true;
-        }
+            case "totalprice":
+                return desc
+                    ? query.OrderByDescending(b => b.TotalPrice).ThenBy(b => b.Id)
+                    : query.OrderBy(b => b.TotalPrice).ThenBy(b => b.Id);
 
-        return currentStatus switch
-        {
-            BookingStatus.Pending => newStatus == BookingStatus.Confirmed || newStatus == BookingStatus.Cancelled,
-            BookingStatus.Confirmed => newStatus == BookingStatus.CheckedIn || newStatus == BookingStatus.Cancelled,
-            BookingStatus.CheckedIn => newStatus == BookingStatus.CheckedOut,
-            BookingStatus.CheckedOut => false,
-            BookingStatus.Cancelled => false,
-        };
+            case "createdat":
+                return desc
+                    ? query.OrderByDescending(b => b.CreatedAt).ThenBy(b => b.Id)
+                    : query.OrderBy(b => b.CreatedAt).ThenBy(b => b.Id);
+
+            case "status":
+                return desc
+                    ? query.OrderByDescending(b => b.Status).ThenBy(b => b.Id)
+                    : query.OrderBy(b => b.Status).ThenBy(b => b.Id);
+
+            default:
+                return desc
+                    ? query.OrderByDescending(b => b.CreatedAt).ThenBy(b => b.Id)
+                    : query.OrderBy(b => b.CreatedAt).ThenBy(b => b.Id);
+        }
     }
 
     // GET: api/Booking
@@ -39,13 +51,15 @@ public class BookingsController : ControllerBase
         [FromQuery] BookingStatus? status,
         [FromQuery] int? guestId,
         [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 10
+        [FromQuery] int pageSize = 10,
+        [FromQuery] string? SortBy = null,
+        [FromQuery] bool SortDesc = false
         )
     {
-        if (dateFrom.HasValue && dateTo.HasValue &&
-                dateFrom > dateTo)
+        var dateError = _bookingRules.ValidateDateRange(dateFrom, dateTo);
+        if (dateError != null)
         {
-            return BadRequest("A kezdő dátum nem lehet későbbi a záró dátumnál!");
+            return BadRequest(dateError);
         }
 
         var query = _context.Bookings.AsQueryable();
@@ -73,6 +87,7 @@ public class BookingsController : ControllerBase
         }
 
         var totalCount = await query.CountAsync();
+        query = ApplySort(query, SortBy, SortDesc);
 
         var bookings = await query
             .Skip((page - 1) * pageSize)
@@ -147,60 +162,66 @@ public class BookingsController : ControllerBase
             return NotFound();
         }
 
-        if (booking.CheckIn >= booking.CheckOut)
+        var dateError = _bookingRules.ValidateBookingDates(booking.CheckIn, booking.CheckOut);
+        if (dateError != null)
         {
-            return BadRequest("A bejelentkezés dátuma nem lehet nagyobb vagy egyenlő a kijelentkezés dátumával!");
+            return BadRequest(dateError);
         }
 
-        var guestExists = await _context.Guests.AnyAsync(g => g.Id == booking.GuestId);
 
-        if (!guestExists)
+        var guestError = await _bookingRules.ValidateGuestExists(booking.GuestId);
+
+        if (guestError != null)
         {
-            return BadRequest($"A(z) {booking.GuestId} azonosítójú vendég nem létezik!");
+            return BadRequest(guestError);
         }
 
-        var roomType = await _context.RoomTypes.FirstOrDefaultAsync(r => r.Id == booking.RoomTypeId);
+        var (roomType, roomTypeError) =
+                await _bookingRules.ValidateRoomType(booking.RoomTypeId);
 
-        if (roomType == null)
+        if (roomTypeError != null)
         {
-            return BadRequest($"A(z) {booking.RoomTypeId} azonosítójú szoba nem létezik!");
+            return BadRequest(roomTypeError);
         }
 
-        if (!Enum.IsDefined(typeof(BookingStatus), booking.Status))
+        var capacityError = _bookingRules.ValidateCapacity(
+                booking.NumberOfGuests,
+                roomType!.Capacity);
+
+        if (capacityError != null)
         {
-            return BadRequest("Érvénytelen foglalási státusz!");
+            return BadRequest(capacityError);
         }
 
-        if (!IsValidStatusTransition(existingBooking.Status, booking.Status))
+        var statusError = _bookingRules.ValidateStatus(
+                existingBooking.Status,
+                booking.Status);
+
+        if (statusError != null)
         {
-            return BadRequest($"A foglalás státusza nem változtatható {existingBooking.Status} értékről {booking.Status} értékre!");
+            return BadRequest(statusError);
         }
 
-        if (booking.Status == BookingStatus.Cancelled && DateTime.Today >= existingBooking.CheckIn)
+        var cancellationError = _bookingRules.ValidateCancellation(
+                booking.Status,
+                existingBooking.CheckIn);
+
+        if (cancellationError != null)
         {
-            return BadRequest("A foglalás lemondása csak az érkezés napja előtt lehetséges.");
+            return BadRequest(cancellationError);
         }
 
-        var availableRooms = await _context.Rooms
-       .Where(r =>
-           r.RoomTypeId == booking.RoomTypeId &&
-           r.IsActive &&
-           !r.Bookings.Any(b =>
-               b.Id != id &&
-               b.CheckIn < booking.CheckOut &&
-               b.CheckOut > booking.CheckIn &&
-               b.Status != BookingStatus.Cancelled
-           )
-       )
-       .ToListAsync();
+        var (selectedRoom, roomError) =
+                 await _bookingRules.SelectAvailableRoom(
+                     booking.RoomTypeId,
+                     booking.CheckIn,
+                     booking.CheckOut,
+                     id);
 
-        if (!availableRooms.Any())
+        if (roomError != null)
         {
-            return BadRequest("Nincs szabad szoba a kiválasztott típusból a megadott időszakban!");
+            return BadRequest(roomError);
         }
-
-        var random = Random.Shared;
-        var selectedRoom = availableRooms[random.Next(availableRooms.Count)];
 
         existingBooking.GuestId = booking.GuestId;
         existingBooking.RoomId = selectedRoom.Id;
@@ -208,6 +229,9 @@ public class BookingsController : ControllerBase
         existingBooking.CheckOut = booking.CheckOut;
         existingBooking.NumberOfGuests = booking.NumberOfGuests;
         existingBooking.Status = booking.Status;
+
+        var nights = (booking.CheckOut - booking.CheckIn).Days;
+        existingBooking.TotalPrice = nights * roomType.PricePerNight;
 
         await _context.SaveChangesAsync();
 
@@ -219,49 +243,49 @@ public class BookingsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<PostBookingDTO>> PostBooking(PostBookingDTO booking)
     {
-        if (booking.CheckIn >= booking.CheckOut)
+        var dateError = _bookingRules.ValidateBookingDates(
+                booking.CheckIn,
+                booking.CheckOut);
+
+        if (dateError != null)
         {
-            return BadRequest("A bejelntkezés dátuma nem lehet nagyobb vagy egyenlő a kijelentkezés dátumával!");
+            return BadRequest(dateError);
         }
 
-        var guestExists = await _context.Guests.AnyAsync(g => g.Id == booking.GuestId);
+        var guestError = await _bookingRules.ValidateGuestExists(booking.GuestId);
 
-        if (!guestExists)
+        if (guestError != null)
         {
-            return BadRequest($"A(z) {booking.GuestId} azonosítójú vendég nem létezik!");
+            return BadRequest(guestError);
         }
 
-        var roomType = await _context.RoomTypes.FirstOrDefaultAsync(rt => rt.Id == booking.RoomTypeId);
+        var (roomType, roomTypeError) =
+                await _bookingRules.ValidateRoomType(booking.RoomTypeId);
 
-        if (roomType == null)
+        if (roomTypeError != null)
         {
-            return BadRequest($"A(z) {booking.RoomTypeId} azonosítójú szoba nem létezik!");
+            return BadRequest(roomTypeError);
         }
 
-        if (booking.NumberOfGuests > roomType.Capacity)
+        var capacityError = _bookingRules.ValidateCapacity(
+                booking.NumberOfGuests,
+                roomType!.Capacity);
+
+        if (capacityError != null)
         {
-            return BadRequest($"A kiválasztott szobatípus maximális kapacitása {roomType.Capacity} fő!");
+            return BadRequest(capacityError);
         }
 
-        var availableRooms = await _context.Rooms
-            .Where(r =>
-                    r.RoomTypeId == booking.RoomTypeId &&
-                    r.IsActive &&
-                    !r.Bookings.Any(b =>
-                        b.CheckIn < booking.CheckOut &&
-                        b.CheckOut > booking.CheckIn &&
-                        b.Status != BookingStatus.Cancelled
-                    )
-            )
-            .ToListAsync();
+        var (selectedRoom, roomError) =
+                await _bookingRules.SelectAvailableRoom(
+                    booking.RoomTypeId,
+                    booking.CheckIn,
+                    booking.CheckOut);
 
-        if (!availableRooms.Any())
+        if (roomError != null)
         {
-            return BadRequest("Nincs szabad szoba a kiválasztott típusból a megadott időszakban!");
+            return BadRequest(roomError);
         }
-
-        var random = Random.Shared;
-        var selectedRoom = availableRooms[random.Next(availableRooms.Count)];
 
         var nights = (booking.CheckOut - booking.CheckIn).Days;
         var totalPrice = nights * roomType.PricePerNight;
@@ -269,7 +293,7 @@ public class BookingsController : ControllerBase
         var newBooking = new Booking
         {
             GuestId = booking.GuestId,
-            RoomId = selectedRoom.Id,
+            RoomId = selectedRoom!.Id,
             CheckIn = booking.CheckIn,
             CheckOut = booking.CheckOut,
             NumberOfGuests = booking.NumberOfGuests,
