@@ -182,7 +182,7 @@ public class RoomsController : ControllerBase
     // POST: api/Room
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<Room>> PostRoom(PostRoomDTO room)
+    public async Task<ActionResult<GetRoomDTO>> PostRoom(PostRoomDTO room)
     {
         if (!await _context.RoomTypes.AnyAsync(rt => rt.Name == room.RoomTypeName))
         {

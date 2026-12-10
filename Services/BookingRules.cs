@@ -25,7 +25,7 @@ namespace PanzioProjektWebAPI.Services
 
         public string? ValidateBookingDates(DateTime checkIn, DateTime checkOut)
         {
-            if (checkIn >= checkOut)
+            if (checkIn.Date >= checkOut.Date)
             {
                 return "A bejelentkezés dátuma nem lehet nagyobb vagy egyenlő a kijelentkezés dátumával!";
             }
@@ -111,6 +111,70 @@ namespace PanzioProjektWebAPI.Services
 
             var selectedRoom = availableRooms[Random.Shared.Next(availableRooms.Count)];
             return (selectedRoom, null);
+        }
+
+        public int CalculateTotalPrice(decimal pricePerNight, DateTime checkIn, DateTime checkOut)
+        {
+            var nights = (checkOut.Date - checkIn.Date).Days;
+            return (int)(pricePerNight * nights);
+        }
+
+        public async Task<(int? RoomId, string? Error)> SelectRoomForUpdate(
+            BookingStatus newStatus,
+            int currentRoomId,
+            int roomTypeId,
+            DateTime checkIn,
+            DateTime checkOut,
+            int bookingId
+        )
+        {
+            var currentRoom = await _context.Rooms
+                .FirstOrDefaultAsync(r => r.Id == currentRoomId);
+
+            if (currentRoom == null)
+            {
+                return (null, "A foglaláshoz rendelt szoba nem található.");
+            }
+
+            if (currentRoom.RoomTypeId == roomTypeId)
+            {
+                if (newStatus == BookingStatus.Cancelled)
+                {
+                    return (currentRoomId, null);
+                }
+
+                var roomIsOccupied = await _context.Bookings.AnyAsync(b =>
+                    b.RoomId == currentRoomId &&
+                    b.Id != bookingId &&
+                    b.Status != BookingStatus.Cancelled &&
+                    b.CheckIn < checkOut &&
+                    b.CheckOut > checkIn);
+
+                if (roomIsOccupied)
+                {
+                    return (null, "A foglalás időszaka ütközik egy másik foglalással ebben a szobában.");
+                }
+
+                return (currentRoomId, null);
+            }
+
+            var (newRoom, error) = await SelectAvailableRoom(
+                roomTypeId,
+                checkIn,
+                checkOut,
+                bookingId);
+
+            if (error != null)
+            {
+                return (null, error);
+            }
+
+            if (newRoom == null)
+            {
+                return (null, "Nincs szabad szoba a kiválasztott típusból a megadott időszakban.");
+            }
+
+            return (newRoom.Id, null);
         }
 
         private bool IsValidStatusTransition(BookingStatus currentStatus, BookingStatus newStatus)

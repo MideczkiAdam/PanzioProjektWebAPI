@@ -138,7 +138,7 @@ public class RoomTypesController : ControllerBase
     // POST: api/RoomType
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<RoomType>> PostRoomType(PostRoomTypeDTO roomtype)
+    public async Task<ActionResult<GetRoomTypeDTO>> PostRoomType(PostRoomTypeDTO roomtype)
     {
         var name = roomtype.Name.Trim();
 
@@ -155,6 +155,10 @@ public class RoomTypesController : ControllerBase
             Description = roomtype.Description
         };
 
+
+        _context.RoomTypes.Add(newRoomType);
+        await _context.SaveChangesAsync();
+
         var result = new GetRoomTypeDTO
         {
             Id = newRoomType.Id,
@@ -164,9 +168,6 @@ public class RoomTypesController : ControllerBase
             Description = newRoomType.Description,
             Rooms = []
         };
-
-        _context.RoomTypes.Add(newRoomType);
-        await _context.SaveChangesAsync();
 
         return CreatedAtAction("GetRoomType", new { id = result.Id }, result);
     }

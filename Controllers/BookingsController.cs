@@ -162,12 +162,16 @@ public class BookingsController : ControllerBase
             return NotFound();
         }
 
+        if (id != booking.Id)
+        {
+            return BadRequest("Az útvonalban és a kérés törzsében megadott foglalásazonosító nem egyezik.");
+        }
+
         var dateError = _bookingRules.ValidateBookingDates(booking.CheckIn, booking.CheckOut);
         if (dateError != null)
         {
             return BadRequest(dateError);
         }
-
 
         var guestError = await _bookingRules.ValidateGuestExists(booking.GuestId);
 
@@ -204,19 +208,20 @@ public class BookingsController : ControllerBase
 
         var cancellationError = _bookingRules.ValidateCancellation(
                 booking.Status,
-                existingBooking.CheckIn);
+                booking.CheckIn);
 
         if (cancellationError != null)
         {
             return BadRequest(cancellationError);
         }
 
-        var (selectedRoom, roomError) =
-                 await _bookingRules.SelectAvailableRoom(
-                     booking.RoomTypeId,
-                     booking.CheckIn,
-                     booking.CheckOut,
-                     id);
+        var (roomId, roomError) = await _bookingRules.SelectRoomForUpdate(
+            booking.Status,
+            existingBooking.RoomId,
+            booking.RoomTypeId,
+            booking.CheckIn,
+            booking.CheckOut,
+            existingBooking.Id);
 
         if (roomError != null)
         {
@@ -224,14 +229,17 @@ public class BookingsController : ControllerBase
         }
 
         existingBooking.GuestId = booking.GuestId;
-        existingBooking.RoomId = selectedRoom.Id;
+        existingBooking.RoomId = roomId!.Value;
         existingBooking.CheckIn = booking.CheckIn;
         existingBooking.CheckOut = booking.CheckOut;
         existingBooking.NumberOfGuests = booking.NumberOfGuests;
         existingBooking.Status = booking.Status;
 
-        var nights = (booking.CheckOut - booking.CheckIn).Days;
-        existingBooking.TotalPrice = nights * roomType.PricePerNight;
+        existingBooking.TotalPrice = _bookingRules.CalculateTotalPrice(
+            roomType.PricePerNight,
+            booking.CheckIn,
+            booking.CheckOut
+            );
 
         await _context.SaveChangesAsync();
 
@@ -241,7 +249,7 @@ public class BookingsController : ControllerBase
     // POST: api/Booking
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<PostBookingDTO>> PostBooking(PostBookingDTO booking)
+    public async Task<ActionResult<GetBookingDTO>> PostBooking(PostBookingDTO booking)
     {
         var dateError = _bookingRules.ValidateBookingDates(
                 booking.CheckIn,
@@ -287,8 +295,11 @@ public class BookingsController : ControllerBase
             return BadRequest(roomError);
         }
 
-        var nights = (booking.CheckOut - booking.CheckIn).Days;
-        var totalPrice = nights * roomType.PricePerNight;
+        var totalPrice = _bookingRules.CalculateTotalPrice(
+            roomType.PricePerNight,
+            booking.CheckIn,
+            booking.CheckOut
+            );
 
         var newBooking = new Booking
         {

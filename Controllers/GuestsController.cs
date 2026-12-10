@@ -108,7 +108,7 @@ public class GuestsController : ControllerBase
     // POST: api/Guest
     // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
-    public async Task<ActionResult<PostGuestDTO>> PostGuest(PostGuestDTO guest)
+    public async Task<ActionResult<GetGuestDTO>> PostGuest(PostGuestDTO guest)
     {
 
         bool emailExists = await _context.Guests.AnyAsync(g => g.Email == guest.Email);
