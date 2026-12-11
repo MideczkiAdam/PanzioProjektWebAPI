@@ -16,13 +16,16 @@ public class RoomTypesController : ControllerBase
 
     // GET: api/RoomType
     [HttpGet]
-    public async Task<PagedResult<GetRoomTypeDTO>> GetRoomType(
+    public async Task<ActionResult<PagedResult<GetRoomTypeDTO>>> GetRoomType(   
         [FromQuery] int Page = 1,
         [FromQuery] int PageSize = 10,
         [FromQuery] string? SortBy = null,
         [FromQuery] bool SortDesc = false
         )
     {
+        if (Page < 1 || PageSize < 1)
+            return BadRequest("Az oldal és az oldalméret értékének legalább 1-nek kell lennie!");       
+
         var query = _context.RoomTypes.AsQueryable();
 
         if (SortBy?.ToLower() == "capacity")

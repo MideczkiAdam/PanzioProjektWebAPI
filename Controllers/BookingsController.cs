@@ -56,6 +56,9 @@ public class BookingsController : ControllerBase
         [FromQuery] bool SortDesc = false
         )
     {
+        if (page < 1 || pageSize < 1)
+            return BadRequest("Az oldal és az oldalméret értékének legalább 1-nek kell lennie!");
+
         var dateError = _bookingRules.ValidateDateRange(dateFrom, dateTo);
         if (dateError != null)
         {

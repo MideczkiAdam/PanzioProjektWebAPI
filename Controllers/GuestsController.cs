@@ -17,17 +17,19 @@ public class GuestsController : ControllerBase
     // GET: api/Guest
     [HttpGet]
     public async Task<ActionResult<PagedResult<GetGuestDTO>>> GetGuest(
-        [FromQuery] int Page = 1,
-        [FromQuery] int PageSize = 10
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10
         )
     {
+        if (page < 1 || pageSize < 1)
+            return BadRequest("Az oldal és az oldalméret értékének legalább 1-nek kell lennie!");
 
         var query = _context.Guests.AsQueryable();
         var totalCount = await query.CountAsync();
 
         var guests = await query
-            .Skip((Page - 1) * PageSize)
-            .Take(PageSize)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .Select(g => new GetGuestDTO
             {
                 Id = g.Id,
@@ -42,8 +44,8 @@ public class GuestsController : ControllerBase
         {
             Items = guests,
             TotalCount = totalCount,
-            Page = Page,
-            PageSize = PageSize
+            Page = page,
+            PageSize = pageSize
         };
         return result;
     }

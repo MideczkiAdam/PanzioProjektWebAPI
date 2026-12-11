@@ -62,6 +62,9 @@ public class RoomsController : ControllerBase
         [FromQuery] bool SortDesc = false
         )
     {
+        if (Page < 1 || PageSize < 1)
+            return BadRequest("Az oldal és az oldalméret értékének legalább 1-nek kell lennie!");
+
         if ((CheckIn == null) != (CheckOut == null))
         {
             return BadRequest("Szabad szoba kereséséhez az érkezés és a távozás napját is meg kell adni!");
