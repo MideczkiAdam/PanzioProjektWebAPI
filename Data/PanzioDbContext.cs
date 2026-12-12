@@ -82,7 +82,7 @@ namespace PanzioProjektWebAPI.Data
                 entity.HasOne(r => r.Booking)
                     .WithOne(b => b.Review)
                     .HasForeignKey<Review>(r => r.BookingId)
-                    .OnDelete(DeleteBehavior.Restrict);
+                    .OnDelete(DeleteBehavior.Cascade);
 
                 entity.ToTable(t =>
                 {

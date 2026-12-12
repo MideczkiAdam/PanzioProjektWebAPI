@@ -15,7 +15,7 @@ namespace PanzioProjektWebAPI.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("PanzioProjektWebAPI.Models.Booking", b =>
                 {
@@ -547,7 +547,7 @@ namespace PanzioProjektWebAPI.Migrations
                     b.HasOne("PanzioProjektWebAPI.Models.Booking", "Booking")
                         .WithOne("Review")
                         .HasForeignKey("PanzioProjektWebAPI.Models.Review", "BookingId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Booking");
