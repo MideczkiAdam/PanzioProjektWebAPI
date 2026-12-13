@@ -45,8 +45,8 @@ namespace PanzioProjektWebAPI.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("TotalPrice")
-                        .HasColumnType("INTEGER");
+                    b.Property<double>("TotalPrice")
+                        .HasColumnType("REAL");
 
                     b.HasKey("Id");
 
@@ -74,7 +74,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 1,
                             RoomId = 1,
                             Status = "CheckedOut",
-                            TotalPrice = 36000
+                            TotalPrice = 36000.0
                         },
                         new
                         {
@@ -86,7 +86,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 2,
                             RoomId = 3,
                             Status = "CheckedOut",
-                            TotalPrice = 54000
+                            TotalPrice = 54000.0
                         },
                         new
                         {
@@ -98,7 +98,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 4,
                             RoomId = 6,
                             Status = "CheckedOut",
-                            TotalPrice = 140000
+                            TotalPrice = 140000.0
                         },
                         new
                         {
@@ -110,7 +110,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 5,
                             RoomId = 8,
                             Status = "CheckedOut",
-                            TotalPrice = 84000
+                            TotalPrice = 84000.0
                         },
                         new
                         {
@@ -122,7 +122,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 2,
                             RoomId = 4,
                             Status = "CheckedOut",
-                            TotalPrice = 54000
+                            TotalPrice = 54000.0
                         },
                         new
                         {
@@ -134,7 +134,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 1,
                             RoomId = 2,
                             Status = "CheckedIn",
-                            TotalPrice = 48000
+                            TotalPrice = 48000.0
                         },
                         new
                         {
@@ -146,7 +146,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 2,
                             RoomId = 5,
                             Status = "CheckedIn",
-                            TotalPrice = 36000
+                            TotalPrice = 36000.0
                         },
                         new
                         {
@@ -158,7 +158,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 3,
                             RoomId = 7,
                             Status = "Confirmed",
-                            TotalPrice = 196000
+                            TotalPrice = 196000.0
                         },
                         new
                         {
@@ -170,7 +170,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 1,
                             RoomId = 1,
                             Status = "Confirmed",
-                            TotalPrice = 24000
+                            TotalPrice = 24000.0
                         },
                         new
                         {
@@ -182,7 +182,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 2,
                             RoomId = 3,
                             Status = "Pending",
-                            TotalPrice = 54000
+                            TotalPrice = 54000.0
                         },
                         new
                         {
@@ -194,7 +194,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 4,
                             RoomId = 8,
                             Status = "Cancelled",
-                            TotalPrice = 168000
+                            TotalPrice = 168000.0
                         },
                         new
                         {
@@ -206,7 +206,7 @@ namespace PanzioProjektWebAPI.Migrations
                             NumberOfGuests = 2,
                             RoomId = 8,
                             Status = "Confirmed",
-                            TotalPrice = 84000
+                            TotalPrice = 84000.0
                         });
                 });
 
@@ -471,8 +471,8 @@ namespace PanzioProjektWebAPI.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("PricePerNight")
-                        .HasColumnType("INTEGER");
+                    b.Property<double>("PricePerNight")
+                        .HasColumnType("REAL");
 
                     b.HasKey("Id");
 
@@ -495,7 +495,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Capacity = 1,
                             Description = "Kényelmes egyágyas szoba egy főnek.",
                             Name = "Egyágyas",
-                            PricePerNight = 12000
+                            PricePerNight = 12000.0
                         },
                         new
                         {
@@ -503,7 +503,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Capacity = 2,
                             Description = "Két külön ággyal vagy franciaággyal.",
                             Name = "Kétágyas",
-                            PricePerNight = 18000
+                            PricePerNight = 18000.0
                         },
                         new
                         {
@@ -511,7 +511,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Capacity = 4,
                             Description = "Tágas szoba családoknak, pótággyal.",
                             Name = "Családi",
-                            PricePerNight = 28000
+                            PricePerNight = 28000.0
                         },
                         new
                         {
@@ -519,7 +519,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Capacity = 6,
                             Description = "Különálló hálóval és konyhasarokkal.",
                             Name = "Apartman",
-                            PricePerNight = 42000
+                            PricePerNight = 42000.0
                         });
                 });
 

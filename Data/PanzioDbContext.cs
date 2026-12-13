@@ -92,6 +92,8 @@ namespace PanzioProjektWebAPI.Data
 
             modelBuilder.Seed();
 
+            modelBuilder.Entity<RoomType>().Property(r => r.PricePerNight).HasConversion<double>();
+            modelBuilder.Entity<Booking>().Property(b => b.TotalPrice).HasConversion<double>();
         }
     }
 }
