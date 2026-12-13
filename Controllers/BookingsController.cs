@@ -218,6 +218,8 @@ public class BookingsController : ControllerBase
             return BadRequest(cancellationError);
         }
 
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+
         var (roomId, roomError) = await _bookingRules.SelectRoomForUpdate(
             booking.Status,
             existingBooking.RoomId,
@@ -245,6 +247,7 @@ public class BookingsController : ControllerBase
             );
 
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return NoContent();
     }
@@ -287,6 +290,8 @@ public class BookingsController : ControllerBase
             return BadRequest(capacityError);
         }
 
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+
         var (selectedRoom, roomError) =
                 await _bookingRules.SelectAvailableRoom(
                     booking.RoomTypeId,
@@ -318,6 +323,7 @@ public class BookingsController : ControllerBase
 
         _context.Bookings.Add(newBooking);
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         var result = await _context.Bookings
                 .Where(b => b.Id == newBooking.Id)

@@ -14,11 +14,34 @@ public class GuestsController : ControllerBase
         _context = context;
     }
 
+    private static IQueryable<Guest> ApplySort(IQueryable<Guest> query, string? sortBy, bool desc)
+    {
+        switch (sortBy?.ToLower())
+        {
+            case "name":
+                return desc
+                    ? query.OrderByDescending(g => g.Name).ThenBy(g => g.Id)
+                    : query.OrderBy(g => g.Name).ThenBy(g => g.Id);
+
+            case "registeredat":
+                return desc
+                    ? query.OrderByDescending(g => g.RegisteredAt).ThenBy(g => g.Id)
+                    : query.OrderBy(g => g.RegisteredAt).ThenBy(g => g.Id);
+
+            default:
+                return desc
+                    ? query.OrderByDescending(g => g.RegisteredAt).ThenBy(g => g.Id)
+                    : query.OrderBy(g => g.RegisteredAt).ThenBy(g => g.Id);
+        }
+    }
+
     // GET: api/Guest
     [HttpGet]
     public async Task<ActionResult<PagedResult<GetGuestDTO>>> GetGuest(
         [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 10
+        [FromQuery] int pageSize = 10,
+        [FromQuery] string? sortBy = null,
+        [FromQuery] bool sortDesc = false
         )
     {
         if (page < 1 || pageSize < 1)
@@ -26,6 +49,7 @@ public class GuestsController : ControllerBase
 
         var query = _context.Guests.AsQueryable();
         var totalCount = await query.CountAsync();
+        query = ApplySort(query, sortBy, sortDesc);
 
         var guests = await query
             .Skip((page - 1) * pageSize)

@@ -158,6 +158,17 @@ public class RoomsController : ControllerBase
             return Conflict($"Már létezik '{room.Number}' számú szoba!");
         }
 
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+
+        if (!room.IsActive && await _context.Bookings.AnyAsync(b =>
+                b.RoomId == existingRoom.Id &&
+                (b.Status == BookingStatus.Pending ||
+                 b.Status == BookingStatus.Confirmed ||
+                 b.Status == BookingStatus.CheckedIn)))
+        {
+            return Conflict("A szoba nem inaktiválható, mert függő, megerősített vagy bejelentkezett foglalás tartozik hozzá.");
+        }
+
         existingRoom.Number = room.Number;
         existingRoom.Floor = room.Floor;
         existingRoom.RoomTypeId = (await _context.RoomTypes.FirstAsync(rt => rt.Name == room.RoomTypeName)).Id;
@@ -166,6 +177,7 @@ public class RoomsController : ControllerBase
         try
         {
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
         }
         catch (DbUpdateConcurrencyException)
         {

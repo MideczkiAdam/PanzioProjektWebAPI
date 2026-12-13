@@ -66,6 +66,11 @@ namespace PanzioProjektWebAPI.Services
 
         public string? ValidateStatus(BookingStatus currentStatus, BookingStatus newStatus)
         {
+            if (currentStatus == BookingStatus.CheckedOut)
+            {
+                return "A lezárt foglalás már nem módosítható.";
+            }
+
             if (!Enum.IsDefined(newStatus))
             {
                 return "Érvénytelen foglalási státusz!";

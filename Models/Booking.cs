@@ -19,13 +19,13 @@ namespace PanzioProjektWebAPI.Models
     {
         public int Id { get; set; }
         [Required]
-        public int GuestId { get; set; } // idegen kulcs a Guest táblára
+        public int GuestId { get; set; } 
         [Required]
-        public int RoomId { get; set; } // idegen kulcs a Room táblára
+        public int RoomId { get; set; } 
         [Required]
         public DateTime CheckIn { get; set; }
         [Required]
-        public DateTime CheckOut { get; set; } // a CheckOut dátumának nagyobbnak kell lennie, mint a CheckIn dátumának
+        public DateTime CheckOut { get; set; } 
         [Required]
         [Range(1, int.MaxValue, ErrorMessage = "A vendégek számának legalább 1-nek kell lennie!")]
         public int NumberOfGuests { get; set; }
