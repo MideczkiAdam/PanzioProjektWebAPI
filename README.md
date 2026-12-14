@@ -20,10 +20,10 @@ A projekt gyökérmappájában futtasd:
 ```powershell
 dotnet restore
 dotnet ef database update
-dotnet run --launch-profile http
+dotnet watch run --launch-profile http
 ```
 
-Az alkalmazás HTTP címe: `http://localhost:5295`. Fejlesztői módban a Swagger UI címe: `http://localhost:5295/swagger`.
+Az `http` indítási profil automatikusan megnyitja a Swagger UI-t a böngészőben: `http://localhost:5295/swagger`. Az alkalmazás API-ként fut, a Swagger felületén lehet a végpontokat megtekinteni és kipróbálni.
 
 Az SQLite adatbázis útvonala az `appsettings.json` fájlban található `PanzioDbConnection` kapcsolati karakterlánc szerint `Data/PanzioDb.db`. A migráció létrehozza az adatbázis szerkezetét és betölti a projektben megadott kezdőadatokat. Új migráció létrehozása és alkalmazása:
 
@@ -82,7 +82,7 @@ Az összes végpont az `/api` útvonal alatt érhető el. A létrehozás jellemz
 
 ### Vendégek — `/api/Guests`
 
-- `GET /api/Guests`: lapozott lista (`page`, `pageSize`).
+- `GET /api/Guests`: lapozott lista (`page`, `pageSize`). Rendezési mezők: `name`, `registeredat`.
 - `GET /api/Guests/{id}`: vendég adatai.
 - `POST /api/Guests`: vendég létrehozása.
 - `PUT /api/Guests/{id}`: vendég módosítása.
@@ -93,7 +93,7 @@ Az összes végpont az `/api` útvonal alatt érhető el. A létrehozás jellemz
 - `GET /api/Bookings`: lapozott, rendezhető lista. Szűrők: `dateFrom`, `dateTo`, `status`, `guestId`. Rendezési mezők: `totalprice`, `createdat`, `status`.
 - `GET /api/Bookings/{id}`: foglalás adatai.
 - `POST /api/Bookings`: foglalás létrehozása. A szobát a rendszer a kért szobatípusból választja ki.
-- `PUT /api/Bookings/{id}`: foglalás adatainak és állapotának módosítása; a kérés törzsének `Id` mezője egyezzen az útvonalban szereplő azonosítóval.
+- `PUT /api/Bookings/{id}`: foglalás adatainak és állapotának módosítása.
 - `DELETE /api/Bookings/{id}`: foglalás törlése; a kapcsolódó értékelés is törlődik.
 
 Foglalás létrehozásának példa törzse:
@@ -137,4 +137,4 @@ A kimutatások lapozási paraméterei: `page`, `pageSize` (1–100). Az időszak
 
 ## Kipróbálás
 
-Fejlesztői módban a Swagger UI interaktív végpontleírást ad: `http://localhost:5295/swagger`. A kérés- és válaszmodellek, köztük a DTO-k mezői ott megtekinthetők. A projekt gyökerében lévő `PanzioProjektWebAPI.http` fájl jelenlegi példája elavult (`weatherforecast`); API-kérésekhez egyelőre a Swagger UI-t használd.
+Fejlesztői módban a Swagger UI interaktív végpontleírást ad: `http://localhost:5295/swagger`. A kérés- és válaszmodellek, köztük a DTO-k mezői ott megtekinthetők. A projekt teszteléséhez, API-kérésekhez egyelőre a Swagger UI-t használd.
