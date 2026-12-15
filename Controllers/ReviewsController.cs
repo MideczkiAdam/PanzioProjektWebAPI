@@ -112,11 +112,6 @@ public class ReviewsController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> PutReview(int? id, PutReviewDTO review)
     {
-        if (id != review.Id)
-        {
-            return BadRequest("Az útvonalban és a kérés törzsében megadott értékelésazonosító nem egyezik.");
-        }
-
         var existingReview = await _context.Reviews.FindAsync(id);
 
         if (existingReview == null)

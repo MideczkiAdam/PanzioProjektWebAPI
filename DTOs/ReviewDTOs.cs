@@ -23,7 +23,6 @@ namespace PanzioProjektWebAPI.DTOs
 
     public class PutReviewDTO
     {
-        public int Id { get; set; }
         [Required]
         [Range(1, 5, ErrorMessage = "A minősítésnek 1 és 5 között kell lennie!")]
         public int Rating { get; set; }

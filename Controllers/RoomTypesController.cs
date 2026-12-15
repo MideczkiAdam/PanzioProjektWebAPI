@@ -95,11 +95,6 @@ public class RoomTypesController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> PutRoomType(int? id, PutRoomTypeDTO roomtype)
     {
-        if (id != roomtype.Id)
-        {
-            return BadRequest();
-        }
-
         var existingRoomType = await _context.RoomTypes.FindAsync(id);
 
         if (existingRoomType == null)

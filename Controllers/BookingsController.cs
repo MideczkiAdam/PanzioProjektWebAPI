@@ -165,11 +165,6 @@ public class BookingsController : ControllerBase
             return NotFound();
         }
 
-        if (id != booking.Id)
-        {
-            return BadRequest("Az útvonalban és a kérés törzsében megadott foglalásazonosító nem egyezik.");
-        }
-
         var dateError = _bookingRules.ValidateBookingDates(booking.CheckIn, booking.CheckOut);
         if (dateError != null)
         {

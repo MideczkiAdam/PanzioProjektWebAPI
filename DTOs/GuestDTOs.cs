@@ -31,7 +31,6 @@ namespace PanzioProjektWebAPI.DTOs
 
     public class PutGuestDTO
     {
-        public int Id { get; set; }
         [Required]
         [MaxLength(100, ErrorMessage = "A név nem lehet hosszabb 100 karakternél!")]
         public string Name { get; set; }

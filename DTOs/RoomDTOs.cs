@@ -32,7 +32,6 @@ namespace PanzioProjektWebAPI.DTOs
 
     public class PutRoomDTO
     {
-        public int Id { get; set; }
         [Required]
         public int Number { get; set; }
         [Required]

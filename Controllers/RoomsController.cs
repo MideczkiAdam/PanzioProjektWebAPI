@@ -136,10 +136,6 @@ public class RoomsController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> PutRoom(int? id, PutRoomDTO room)
     {
-        if (id != room.Id)
-        {
-            return BadRequest();
-        }
         var existingRoom = await _context.Rooms.FindAsync(id);
         if (existingRoom == null)
         {

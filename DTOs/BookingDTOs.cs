@@ -45,7 +45,6 @@ namespace PanzioProjektWebAPI.DTOs
 
     public class PutBookingDTO
     {
-        public int Id { get; set; }
         [Required]
         public int GuestId { get; set; }
         [Required]
