@@ -10,6 +10,9 @@ namespace PanzioProjektWebAPI.Data
             
         }
 
+        [DbFunction("julianday", IsBuiltIn = true)]
+        public static double JulianDay(DateTime date) => throw new NotSupportedException();
+
         public DbSet<RoomType> RoomTypes { get; set; }
         public DbSet<Room> Rooms { get; set; }
         public DbSet<Guest> Guests { get; set; }

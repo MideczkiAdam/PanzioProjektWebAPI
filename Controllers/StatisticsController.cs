@@ -50,8 +50,8 @@ namespace PanzioProjektWebAPI.Controllers
                                     b.CheckIn < to &&
                                     b.CheckOut > from)
                         .Sum(b => (int?)(
-                            ((b.CheckOut < to ? b.CheckOut : to) -
-                             (b.CheckIn > from ? b.CheckIn : from)).Days
+                            PanzioDbContext.JulianDay(b.CheckOut < to ? b.CheckOut : to) -
+                            PanzioDbContext.JulianDay(b.CheckIn > from ? b.CheckIn : from)
                         )) ?? 0
                 })
                 .ToListAsync();
@@ -83,7 +83,7 @@ namespace PanzioProjektWebAPI.Controllers
                 query = query.Where(b => b.CheckIn < q.To.Value);
 
             var totalCount = await query
-                .GroupBy(b => new { b.CheckIn.Year, b.CheckIn.Month })
+                .Select(b => new { b.CheckIn.Year, b.CheckIn.Month })
                 .Distinct()
                 .CountAsync();
 

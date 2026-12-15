@@ -51,14 +51,18 @@ namespace PanzioProjektWebAPI.Data
                 new Booking { Id = 10, GuestId = 4, RoomId = 3, CheckIn = new DateTime(2026, 12, 23), CheckOut = new DateTime(2026, 12, 26), NumberOfGuests = 2, Status = BookingStatus.Pending, TotalPrice = 54000, CreatedAt = new DateTime(2026, 12, 10, 19, 5, 0) },
 
                 new Booking { Id = 11, GuestId = 5, RoomId = 8, CheckIn = new DateTime(2026, 12, 28), CheckOut = new DateTime(2027, 1, 1), NumberOfGuests = 4, Status = BookingStatus.Cancelled, TotalPrice = 168000, CreatedAt = new DateTime(2026, 12, 2, 14, 0, 0) },
-                new Booking { Id = 12, GuestId = 6, RoomId = 8, CheckIn = new DateTime(2026, 12, 28), CheckOut = new DateTime(2026, 12, 30), NumberOfGuests = 2, Status = BookingStatus.Confirmed, TotalPrice = 84000, CreatedAt = new DateTime(2026, 12, 8, 9, 0, 0) }
+                new Booking { Id = 12, GuestId = 6, RoomId = 8, CheckIn = new DateTime(2026, 12, 28), CheckOut = new DateTime(2026, 12, 30), NumberOfGuests = 2, Status = BookingStatus.Confirmed, TotalPrice = 84000, CreatedAt = new DateTime(2026, 12, 8, 9, 0, 0) },
+
+                new Booking { Id = 13, GuestId = 2, RoomId = 6, CheckIn = new DateTime(2027, 1, 15), CheckOut = new DateTime(2027, 1, 18), NumberOfGuests = 3, Status = BookingStatus.Pending, TotalPrice = 84000, CreatedAt = new DateTime(2026, 12, 12, 10, 30, 0) },
+                new Booking { Id = 14, GuestId = 3, RoomId = 4, CheckIn = new DateTime(2027, 2, 5), CheckOut = new DateTime(2027, 2, 8), NumberOfGuests = 2, Status = BookingStatus.Confirmed, TotalPrice = 54000, CreatedAt = new DateTime(2026, 12, 14, 16, 0, 0) }
             );
 
             modelBuilder.Entity<Review>().HasData(
                 new Review { Id = 1, BookingId = 1, Rating = 5, Comment = "Tiszta, csendes szoba, nagyon kedves személyzet.", CreatedAt = new DateTime(2026, 11, 7, 10, 0, 0) },
                 new Review { Id = 2, BookingId = 2, Rating = 4, Comment = "Jó elhelyezkedés, a reggeli lehetett volna változatosabb.", CreatedAt = new DateTime(2026, 11, 12, 12, 30, 0) },
                 new Review { Id = 3, BookingId = 3, Rating = 5, Comment = "A gyerekek imádták, bőven elfértünk négyen.", CreatedAt = new DateTime(2026, 11, 19, 18, 0, 0) },
-                new Review { Id = 4, BookingId = 4, Rating = 3, Comment = null, CreatedAt = new DateTime(2026, 11, 25, 9, 20, 0) }
+                new Review { Id = 4, BookingId = 4, Rating = 3, Comment = null, CreatedAt = new DateTime(2026, 11, 25, 9, 20, 0) },
+                new Review { Id = 5, BookingId = 5, Rating = 4, Comment = "Csendes, tiszta szoba, gyors bejelentkezés.", CreatedAt = new DateTime(2026, 12, 5, 9, 0, 0) }
             );
         }
     }

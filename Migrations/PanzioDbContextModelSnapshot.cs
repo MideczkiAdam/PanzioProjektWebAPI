@@ -207,6 +207,30 @@ namespace PanzioProjektWebAPI.Migrations
                             RoomId = 8,
                             Status = "Confirmed",
                             TotalPrice = 84000
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CheckIn = new DateTime(2027, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2027, 1, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 2,
+                            NumberOfGuests = 3,
+                            RoomId = 6,
+                            Status = "Pending",
+                            TotalPrice = 84000
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CheckIn = new DateTime(2027, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2027, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 14, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 3,
+                            NumberOfGuests = 2,
+                            RoomId = 4,
+                            Status = "Confirmed",
+                            TotalPrice = 54000
                         });
                 });
 
@@ -349,6 +373,14 @@ namespace PanzioProjektWebAPI.Migrations
                             BookingId = 4,
                             CreatedAt = new DateTime(2026, 11, 25, 9, 20, 0, 0, DateTimeKind.Unspecified),
                             Rating = 3
+                        },
+                        new
+                        {
+                            Id = 5,
+                            BookingId = 5,
+                            Comment = "Csendes, tiszta szoba, gyors bejelentkezés.",
+                            CreatedAt = new DateTime(2026, 12, 5, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            Rating = 4
                         });
                 });
 

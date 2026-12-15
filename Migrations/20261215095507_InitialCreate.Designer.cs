@@ -11,14 +11,14 @@ using PanzioProjektWebAPI.Data;
 namespace PanzioProjektWebAPI.Migrations
 {
     [DbContext(typeof(PanzioDbContext))]
-    [Migration("20261120084903_SeedInitialData")]
-    partial class SeedInitialData
+    [Migration("20261215095507_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("PanzioProjektWebAPI.Models.Booking", b =>
                 {
@@ -70,9 +70,9 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 1,
-                            CheckIn = new DateTime(2026, 10, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 10, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 9, 20, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 11, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 11, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 10, 20, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 1,
                             NumberOfGuests = 1,
                             RoomId = 1,
@@ -82,9 +82,9 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 2,
-                            CheckIn = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 10, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 9, 25, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 11, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 11, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 10, 25, 12, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 2,
                             NumberOfGuests = 2,
                             RoomId = 3,
@@ -94,9 +94,9 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 3,
-                            CheckIn = new DateTime(2026, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 9, 28, 9, 30, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 11, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 11, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 10, 28, 9, 30, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 3,
                             NumberOfGuests = 4,
                             RoomId = 6,
@@ -106,9 +106,9 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 4,
-                            CheckIn = new DateTime(2026, 10, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 10, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 10, 8, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 11, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 11, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 5, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 1,
                             NumberOfGuests = 5,
                             RoomId = 8,
@@ -118,9 +118,9 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 5,
-                            CheckIn = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 11, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 10, 12, 13, 10, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 10, 13, 10, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 4,
                             NumberOfGuests = 2,
                             RoomId = 4,
@@ -130,33 +130,33 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 6,
-                            CheckIn = new DateTime(2026, 11, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 11, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 2, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 5,
                             NumberOfGuests = 1,
                             RoomId = 2,
                             Status = "CheckedIn",
-                            TotalPrice = 48000
+                            TotalPrice = 60000
                         },
                         new
                         {
                             Id = 7,
-                            CheckIn = new DateTime(2026, 11, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 5, 17, 40, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 30, 17, 40, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 2,
                             NumberOfGuests = 2,
                             RoomId = 5,
                             Status = "CheckedIn",
-                            TotalPrice = 36000
+                            TotalPrice = 54000
                         },
                         new
                         {
                             Id = 8,
-                            CheckIn = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 10, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2027, 1, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 1, 11, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 3,
                             NumberOfGuests = 3,
                             RoomId = 7,
@@ -166,9 +166,9 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 9,
-                            CheckIn = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 12, 8, 50, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 5, 8, 50, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 6,
                             NumberOfGuests = 1,
                             RoomId = 1,
@@ -178,9 +178,9 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 10,
-                            CheckIn = new DateTime(2026, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 18, 19, 5, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 10, 19, 5, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 4,
                             NumberOfGuests = 2,
                             RoomId = 3,
@@ -190,9 +190,9 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 11,
-                            CheckIn = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 8, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2027, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 2, 14, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 5,
                             NumberOfGuests = 4,
                             RoomId = 8,
@@ -202,14 +202,38 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 12,
-                            CheckIn = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 14, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 8, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 6,
                             NumberOfGuests = 2,
                             RoomId = 8,
                             Status = "Confirmed",
                             TotalPrice = 84000
+                        },
+                        new
+                        {
+                            Id = 13,
+                            CheckIn = new DateTime(2027, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2027, 1, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 12, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 2,
+                            NumberOfGuests = 3,
+                            RoomId = 6,
+                            Status = "Pending",
+                            TotalPrice = 84000
+                        },
+                        new
+                        {
+                            Id = 14,
+                            CheckIn = new DateTime(2027, 2, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2027, 2, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 14, 16, 0, 0, 0, DateTimeKind.Unspecified),
+                            GuestId = 3,
+                            NumberOfGuests = 2,
+                            RoomId = 4,
+                            Status = "Confirmed",
+                            TotalPrice = 54000
                         });
                 });
 
@@ -327,7 +351,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Id = 1,
                             BookingId = 1,
                             Comment = "Tiszta, csendes szoba, nagyon kedves személyzet.",
-                            CreatedAt = new DateTime(2026, 10, 9, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 7, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 5
                         },
                         new
@@ -335,7 +359,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Id = 2,
                             BookingId = 2,
                             Comment = "Jó elhelyezkedés, a reggeli lehetett volna változatosabb.",
-                            CreatedAt = new DateTime(2026, 10, 14, 12, 30, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 12, 12, 30, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4
                         },
                         new
@@ -343,15 +367,23 @@ namespace PanzioProjektWebAPI.Migrations
                             Id = 3,
                             BookingId = 3,
                             Comment = "A gyerekek imádták, bőven elfértünk négyen.",
-                            CreatedAt = new DateTime(2026, 10, 21, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 19, 18, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 5
                         },
                         new
                         {
                             Id = 4,
                             BookingId = 4,
-                            CreatedAt = new DateTime(2026, 10, 28, 9, 20, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 25, 9, 20, 0, 0, DateTimeKind.Unspecified),
                             Rating = 3
+                        },
+                        new
+                        {
+                            Id = 5,
+                            BookingId = 5,
+                            Comment = "Csendes, tiszta szoba, gyors bejelentkezés.",
+                            CreatedAt = new DateTime(2026, 12, 5, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            Rating = 4
                         });
                 });
 
@@ -550,7 +582,7 @@ namespace PanzioProjektWebAPI.Migrations
                     b.HasOne("PanzioProjektWebAPI.Models.Booking", "Booking")
                         .WithOne("Review")
                         .HasForeignKey("PanzioProjektWebAPI.Models.Review", "BookingId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Booking");
