@@ -13,7 +13,7 @@ namespace PanzioProjektWebAPI.DTOs
         public int RoomTypeId { get; set; }
         public string RoomTypeName { get; set; }
         public int Capacity { get; set; }
-        public decimal PricePerNight { get; set; }
+        public int PricePerNight { get; set; }
         [Required]
         public bool IsActive { get; set; }
     }

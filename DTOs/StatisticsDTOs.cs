@@ -42,7 +42,7 @@ namespace PanzioProjektWebAPI.DTOs
         public int Year { get; set; }
         public int Month { get; set; }
         public int BookingCount { get; set; }
-        public decimal Revenue { get; set; }
+        public int Revenue { get; set; }
     }
 
     public class RoomRatingDTO
@@ -60,6 +60,6 @@ namespace PanzioProjektWebAPI.DTOs
         public string Name { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public int BookingCount { get; set; }
-        public double TotalSpent { get; set; }
+        public int TotalSpent { get; set; }
     }
 }

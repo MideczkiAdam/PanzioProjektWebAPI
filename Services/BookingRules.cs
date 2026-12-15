@@ -118,10 +118,10 @@ namespace PanzioProjektWebAPI.Services
             return (selectedRoom, null);
         }
 
-        public int CalculateTotalPrice(decimal pricePerNight, DateTime checkIn, DateTime checkOut)
+        public int CalculateTotalPrice(int pricePerNight, DateTime checkIn, DateTime checkOut)
         {
             var nights = (checkOut.Date - checkIn.Date).Days;
-            return (int)(pricePerNight * nights);
+            return pricePerNight * nights;
         }
 
         public async Task<(int? RoomId, string? Error)> SelectRoomForUpdate(

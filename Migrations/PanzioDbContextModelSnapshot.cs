@@ -45,8 +45,8 @@ namespace PanzioProjektWebAPI.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<double>("TotalPrice")
-                        .HasColumnType("REAL");
+                    b.Property<int>("TotalPrice")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -67,146 +67,146 @@ namespace PanzioProjektWebAPI.Migrations
                         new
                         {
                             Id = 1,
-                            CheckIn = new DateTime(2026, 10, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 10, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 9, 20, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 11, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 11, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 10, 20, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 1,
                             NumberOfGuests = 1,
                             RoomId = 1,
                             Status = "CheckedOut",
-                            TotalPrice = 36000.0
+                            TotalPrice = 36000
                         },
                         new
                         {
                             Id = 2,
-                            CheckIn = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 10, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 9, 25, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 11, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 11, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 10, 25, 12, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 2,
                             NumberOfGuests = 2,
                             RoomId = 3,
                             Status = "CheckedOut",
-                            TotalPrice = 54000.0
+                            TotalPrice = 54000
                         },
                         new
                         {
                             Id = 3,
-                            CheckIn = new DateTime(2026, 10, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 9, 28, 9, 30, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 11, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 11, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 10, 28, 9, 30, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 3,
                             NumberOfGuests = 4,
                             RoomId = 6,
                             Status = "CheckedOut",
-                            TotalPrice = 140000.0
+                            TotalPrice = 140000
                         },
                         new
                         {
                             Id = 4,
-                            CheckIn = new DateTime(2026, 10, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 10, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 10, 8, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 11, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 11, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 5, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 1,
                             NumberOfGuests = 5,
                             RoomId = 8,
                             Status = "CheckedOut",
-                            TotalPrice = 84000.0
+                            TotalPrice = 84000
                         },
                         new
                         {
                             Id = 5,
-                            CheckIn = new DateTime(2026, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 11, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 10, 12, 13, 10, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 10, 13, 10, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 4,
                             NumberOfGuests = 2,
                             RoomId = 4,
                             Status = "CheckedOut",
-                            TotalPrice = 54000.0
+                            TotalPrice = 54000
                         },
                         new
                         {
                             Id = 6,
-                            CheckIn = new DateTime(2026, 11, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 11, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 2, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 25, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 5,
                             NumberOfGuests = 1,
                             RoomId = 2,
                             Status = "CheckedIn",
-                            TotalPrice = 48000.0
+                            TotalPrice = 60000
                         },
                         new
                         {
                             Id = 7,
-                            CheckIn = new DateTime(2026, 11, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 11, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 5, 17, 40, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 30, 17, 40, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 2,
                             NumberOfGuests = 2,
                             RoomId = 5,
                             Status = "CheckedIn",
-                            TotalPrice = 36000.0
+                            TotalPrice = 54000
                         },
                         new
                         {
                             Id = 8,
-                            CheckIn = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 10, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2027, 1, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 1, 11, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 3,
                             NumberOfGuests = 3,
                             RoomId = 7,
                             Status = "Confirmed",
-                            TotalPrice = 196000.0
+                            TotalPrice = 196000
                         },
                         new
                         {
                             Id = 9,
-                            CheckIn = new DateTime(2026, 12, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 12, 8, 50, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 5, 8, 50, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 6,
                             NumberOfGuests = 1,
                             RoomId = 1,
                             Status = "Confirmed",
-                            TotalPrice = 24000.0
+                            TotalPrice = 24000
                         },
                         new
                         {
                             Id = 10,
-                            CheckIn = new DateTime(2026, 12, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 18, 19, 5, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 10, 19, 5, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 4,
                             NumberOfGuests = 2,
                             RoomId = 3,
                             Status = "Pending",
-                            TotalPrice = 54000.0
+                            TotalPrice = 54000
                         },
                         new
                         {
                             Id = 11,
-                            CheckIn = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 8, 14, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2027, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 2, 14, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 5,
                             NumberOfGuests = 4,
                             RoomId = 8,
                             Status = "Cancelled",
-                            TotalPrice = 168000.0
+                            TotalPrice = 168000
                         },
                         new
                         {
                             Id = 12,
-                            CheckIn = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CheckOut = new DateTime(2026, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            CreatedAt = new DateTime(2026, 11, 14, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckIn = new DateTime(2026, 12, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CheckOut = new DateTime(2026, 12, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 12, 8, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             GuestId = 6,
                             NumberOfGuests = 2,
                             RoomId = 8,
                             Status = "Confirmed",
-                            TotalPrice = 84000.0
+                            TotalPrice = 84000
                         });
                 });
 
@@ -324,7 +324,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Id = 1,
                             BookingId = 1,
                             Comment = "Tiszta, csendes szoba, nagyon kedves személyzet.",
-                            CreatedAt = new DateTime(2026, 10, 9, 10, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 7, 10, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 5
                         },
                         new
@@ -332,7 +332,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Id = 2,
                             BookingId = 2,
                             Comment = "Jó elhelyezkedés, a reggeli lehetett volna változatosabb.",
-                            CreatedAt = new DateTime(2026, 10, 14, 12, 30, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 12, 12, 30, 0, 0, DateTimeKind.Unspecified),
                             Rating = 4
                         },
                         new
@@ -340,14 +340,14 @@ namespace PanzioProjektWebAPI.Migrations
                             Id = 3,
                             BookingId = 3,
                             Comment = "A gyerekek imádták, bőven elfértünk négyen.",
-                            CreatedAt = new DateTime(2026, 10, 21, 18, 0, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 19, 18, 0, 0, 0, DateTimeKind.Unspecified),
                             Rating = 5
                         },
                         new
                         {
                             Id = 4,
                             BookingId = 4,
-                            CreatedAt = new DateTime(2026, 10, 28, 9, 20, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 11, 25, 9, 20, 0, 0, DateTimeKind.Unspecified),
                             Rating = 3
                         });
                 });
@@ -471,8 +471,8 @@ namespace PanzioProjektWebAPI.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
 
-                    b.Property<double>("PricePerNight")
-                        .HasColumnType("REAL");
+                    b.Property<int>("PricePerNight")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -495,7 +495,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Capacity = 1,
                             Description = "Kényelmes egyágyas szoba egy főnek.",
                             Name = "Egyágyas",
-                            PricePerNight = 12000.0
+                            PricePerNight = 12000
                         },
                         new
                         {
@@ -503,7 +503,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Capacity = 2,
                             Description = "Két külön ággyal vagy franciaággyal.",
                             Name = "Kétágyas",
-                            PricePerNight = 18000.0
+                            PricePerNight = 18000
                         },
                         new
                         {
@@ -511,7 +511,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Capacity = 4,
                             Description = "Tágas szoba családoknak, pótággyal.",
                             Name = "Családi",
-                            PricePerNight = 28000.0
+                            PricePerNight = 28000
                         },
                         new
                         {
@@ -519,7 +519,7 @@ namespace PanzioProjektWebAPI.Migrations
                             Capacity = 6,
                             Description = "Különálló hálóval és konyhasarokkal.",
                             Name = "Apartman",
-                            PricePerNight = 42000.0
+                            PricePerNight = 42000
                         });
                 });
 

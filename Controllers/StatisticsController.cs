@@ -31,41 +31,30 @@ namespace PanzioProjektWebAPI.Controllers
 
             var periodDays = (to - from).Days;
 
-            var totalCount = await _context.RoomTypes.CountAsync();
+            var roomTypes = _context.RoomTypes.AsNoTracking().OrderBy(rt => rt.Name);
 
-            var roomTypes = await _context.RoomTypes.AsNoTracking()
-                .OrderBy(rt => rt.Name)
+            var totalCount = await roomTypes.CountAsync();
+
+            var items = await roomTypes
                 .Skip((q.Page - 1) * q.PageSize)
                 .Take(q.PageSize)
-                .Select(rt => new
+                .Select(rt => new RoomTypeOccupancyDTO
                 {
-                    rt.Id,
-                    rt.Name,
-                    ActiveRooms = rt.Rooms.Count(r => r.IsActive)
+                    RoomTypeId = rt.Id,
+                    RoomTypeName = rt.Name,
+                    ActiveRooms = rt.Rooms.Count(r => r.IsActive),
+                    AvailableNights = rt.Rooms.Count(r => r.IsActive) * periodDays,
+                    BookedNights = rt.Rooms
+                        .SelectMany(r => r.Bookings)
+                        .Where(b => b.Status != BookingStatus.Cancelled &&
+                                    b.CheckIn < to &&
+                                    b.CheckOut > from)
+                        .Sum(b => (int?)(
+                            ((b.CheckOut < to ? b.CheckOut : to) -
+                             (b.CheckIn > from ? b.CheckIn : from)).Days
+                        )) ?? 0
                 })
                 .ToListAsync();
-
-            var bookings = await _context.Bookings.AsNoTracking()
-                .Where(b => b.Status != BookingStatus.Cancelled &&
-                            b.CheckIn < to && b.CheckOut > from)
-                .Select(b => new { b.Room.RoomTypeId, b.CheckIn, b.CheckOut })
-                .ToListAsync();
-
-            var items = roomTypes.Select(rt => new RoomTypeOccupancyDTO
-            {
-                RoomTypeId = rt.Id,
-                RoomTypeName = rt.Name,
-                ActiveRooms = rt.ActiveRooms,
-                AvailableNights = rt.ActiveRooms * periodDays,
-                BookedNights = bookings
-                    .Where(b => b.RoomTypeId == rt.Id)
-                    .Sum(b =>
-                    {
-                        var start = b.CheckIn > from ? b.CheckIn : from;
-                        var end = b.CheckOut < to ? b.CheckOut : to;
-                        return (end - start).Days;
-                    })
-            }).ToList();
 
             return new PagedResult<RoomTypeOccupancyDTO>
             {
@@ -179,7 +168,7 @@ namespace PanzioProjektWebAPI.Controllers
                     Name = g.Key.Name,
                     Email = g.Key.Email,
                     BookingCount = g.Count(),
-                    TotalSpent = g.Sum(b => (double)b.TotalPrice)
+                    TotalSpent = g.Sum(b => b.TotalPrice)
                 })
                 .OrderByDescending(x => x.BookingCount)
                 .ThenByDescending(x => x.TotalSpent)
