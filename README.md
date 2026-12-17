@@ -19,18 +19,22 @@ A projekt gyökérmappájában futtasd:
 
 ```powershell
 dotnet restore
-dotnet ef database update
 dotnet watch run --launch-profile http
 ```
+
+Az alkalmazás induláskor automatikusan ellenőrzi és alkalmazza az adatbázis-migrációkat. Amennyiben az adatbázis még nem létezik, automatikusan létrehozza, és betölti a migrációkban meghatározott kezdőadatokat.
 
 Az `http` indítási profil automatikusan megnyitja a Swagger UI-t a böngészőben: `http://localhost:5295/swagger`. Az alkalmazás API-ként fut, a Swagger felületén lehet a végpontokat megtekinteni és kipróbálni.
 
 Az SQLite adatbázis útvonala az `appsettings.json` fájlban található `PanzioDbConnection` kapcsolati karakterlánc szerint `Data/PanzioDb.db`. A migráció létrehozza az adatbázis szerkezetét és betölti a projektben megadott kezdőadatokat. Új migráció létrehozása és alkalmazása:
 
 ```powershell
+dotnet tool install --global dotnet-ef --version 10.0.16
 dotnet ef migrations add UpdateSchema
 dotnet ef database update
 ```
+
+A migráció alkalmazása futtatáskor automatikusan megtörténik.
 
 ## Adatmodell
 
