@@ -55,10 +55,20 @@ Az adatbázis egyedi korlátozást alkalmaz a szobatípus nevére, a szobaszámr
 
 ## Törlési szabályok
 
-- Foglalás törlésekor az adatbázis automatikusan törli a hozzá tartozó értékelést (`Cascade`).
-- Értékelés törlésekor a foglalás megmarad.
-- Szoba nem törölhető, ha foglalás tartozik hozzá; vendég nem törölhető, ha foglalása van; szobatípus nem törölhető, ha szoba tartozik hozzá.
-- Ezek a hivatkozások adatbázis-szinten is korlátozottak (`Restrict`).
+-Foglalás → Értékelés: Cascade
+	Foglalás törlésekor a hozzá tartozó értékelés is automatikusan törlődik. Az értékelés önállóan nem értelmezhető a hozzá tartozó foglalás nélkül, ezért nincs szükség annak külön megtartására.
+
+-Értékelés → Foglalás: Restrict
+	Értékelés törlésekor a foglalás megmarad. A foglalás önálló üzleti adat, amelynek az értékelés törlése nélkül is meg kell őriznie az adatait.
+
+-Szoba → Foglalás: Restrict
+	Szoba nem törölhető, ha foglalás tartozik hozzá, mert a foglalásoknak meg kell őrizniük a hozzájuk rendelt szobára vonatkozó információkat.
+
+-Vendég → Foglalás: Restrict
+	Vendég nem törölhető, ha foglalása van, mert a foglalásokhoz szükséges a vendég személyének visszakövethetősége.
+
+-Szobatípus → Szoba: Restrict
+	Szobatípus nem törölhető, ha szoba tartozik hozzá, mert a szobáknak szükségük van a hozzájuk rendelt szobatípus adataira.
 
 ## Végpontok
 
